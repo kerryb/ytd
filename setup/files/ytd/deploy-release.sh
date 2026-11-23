@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Release deployment script (must be run as the premonition user)
+# Release deployment script (must be run as the application user)
 
 set -x
 set -e
@@ -21,7 +21,7 @@ find_version() {
 }
 
 extract_script() {
-  tar xzOf "$tarball" lib/ytd-${version}/priv/bin/deploy.sh > deploy.sh
+  tar xzOf "$tarball" lib/ytd-${version}/priv/bin/deploy.sh >deploy.sh
   chmod u+x deploy.sh
 }
 

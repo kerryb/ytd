@@ -29,19 +29,9 @@ update-deps:
 release-local:
 	mix assets.deploy
 	mix release
-release: check-working-dir-clean check-version-up-to-date
-	rm -f ytd-*.gz
-	mix assets.deploy
-	docker build --tag=ytd-release -f docker/builder/Dockerfile .
-	docker rm -f ytd-release
-	docker create --name ytd-release ytd-release
-	docker cp ytd-release:/app/_build/prod/ytd-`cat VERSION`.tar.gz .
-check-working-dir-clean:
-	[[ -z "`git status --porcelain`" ]] || (echo "There are uncommitted changes" >&2 ; exit 1)
-check-version-up-to-date:
-	[[ `git log -1 --pretty=format:'%h'` == `git log -1 --pretty=format:'%h' VERSION` ]] \
-	  || (echo "There have been changes since VERSION was updated" >&2 ; exit 1)
-deploy:
-	scp ytd-`cat VERSION`.tar.gz ytd@ytd.kerryb.org:
-	ssh ytd@ytd.kerryb.org "bash -lc './deploy-release.sh ytd-`cat VERSION`.tar.gz && rm ytd-`cat VERSION`.tar.gz'"
-
+release:
+	rm -f _build/prod/rel/ytd/releases/* ytd-*.gz
+	mix compile
+	mix esbuild default --minify
+	mix phx.digest
+	mix release
