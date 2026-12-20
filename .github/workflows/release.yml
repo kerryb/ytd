@@ -67,3 +67,12 @@ jobs:
 
       - name: Compile release
         run: mix release --overwrite
+
+      - name: Archive release
+        run: |
+          zip -r platform-api _build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: "_build/prod/ytd-*.tar.gz"
