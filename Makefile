@@ -31,7 +31,7 @@ release-local:
 	mix assets.deploy
 	mix release
 release:
-	rm -f _build/prod/rel/ytd/releases/* ytd-*.gz
+	rm -rf _build/prod/rel/ytd/releases/* ytd-*.gz
 	mix compile
 	mix esbuild default --minify
 	mix phx.digest
