@@ -59,14 +59,8 @@ jobs:
       - name: Install dependencies
         run: mix deps.get --only-prod
 
-      - name: Compile
-        run: mix compile
-
-      - name: Compile assets
-        run: mix assets.deploy
-
       - name: Compile release
-        run: mix release --overwrite
+        run: make release
 
       - name: Archive release
         run: |
