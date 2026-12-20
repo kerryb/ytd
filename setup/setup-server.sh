@@ -11,6 +11,7 @@ database_password=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n
 set -uo pipefail
 
 setup() {
+  update_packages
   create_user
   set_up_release_dirs
   set_up_maintenance_page_dir
@@ -18,10 +19,14 @@ setup() {
   install_certbot
   set_up_nginx
   install_postgres
-  set_up_postgres
   create_database
   set_up_environment
   install_systemd_service
+}
+
+update_packages() {
+  apt update -y
+  apt upgrade -y
 }
 
 create_user() {
@@ -62,7 +67,6 @@ install_certbot() {
   if [[ ! -f /usr/bin/certbot ]]; then
     snap install --classic certbot
     ln -s /snap/bin/certbot /usr/bin/certbot
-    certbot --nginx
   fi
 }
 
@@ -82,16 +86,9 @@ set_up_nginx() {
 }
 
 install_postgres() {
+  apt install -y postgresql-common curl ca-certificates
+  yes '' | /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
   apt install -y postgresql-19
-}
-
-set_up_postgres() {
-  if [[ ! -e ${database_root}/base ]]; then
-    /usr/pgsql-19/bin/postgresql-19-setup initdb
-    systemctl enable postgresql-19
-    systemctl stop postgresql-19
-    systemctl start postgresql-19
-  fi
 }
 
 create_database() {
