@@ -15,7 +15,8 @@ defmodule YTD.MixProject do
       dialyzer: dialyzer(),
       cli: cli(),
       releases: releases(),
-      boundary: boundary()
+      boundary: boundary(),
+      listeners: [Phoenix.CodeReloader]
     ]
   end
 
