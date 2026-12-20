@@ -19,6 +19,7 @@ compile:
 dialyzer:
 	mix dialyzer --format dialyxir
 test:
+	MIX_ENV=test mix compile --warnings-as-errors
 	mix coveralls.html --warnings-as-errors
 docs:
 	mix docs
