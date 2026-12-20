@@ -82,18 +82,15 @@ set_up_nginx() {
 }
 
 install_postgres() {
-  apt -y install postgresql-common
-  /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
-  apt -y update
-  apt -y install postgresql-18
+  apt install -y postgresql-19
 }
 
 set_up_postgres() {
   if [[ ! -e ${database_root}/base ]]; then
-    /usr/pgsql-18/bin/postgresql-18-setup initdb
-    systemctl enable postgresql-18
-    systemctl stop postgresql-18
-    systemctl start postgresql-18
+    /usr/pgsql-19/bin/postgresql-19-setup initdb
+    systemctl enable postgresql-19
+    systemctl stop postgresql-19
+    systemctl start postgresql-19
   fi
 }
 
@@ -117,7 +114,7 @@ PHX_SERVER=true
 RUN_ERL_LOG_MAXSIZE=200000
 RUN_ERL_LOG_GENERATIONS=50
 YTD_APP_NAME='ytd'
-YTD_HOSTNAME='ytd.kerryb.org'
+YTD_HOSTNAME='ytd2.kerryb.org'
 YTD_PORT=4000
 YTD_SECRET_KEY_BASE='$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 128 | head -n 1)'
 YTD_LIVE_VIEW_SIGNING_SALT='$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)'
