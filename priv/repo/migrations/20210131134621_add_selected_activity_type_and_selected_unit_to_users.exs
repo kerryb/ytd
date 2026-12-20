@@ -3,8 +3,8 @@ defmodule YTD.Repo.Migrations.AddSelectedActivityTypeAndSelectedUnitToUsers do
 
   def change do
     alter table(:users) do
-      add :selected_activity_type, :text, nil: false, default: "Run"
-      add :selected_unit, :text, nil: false, default: "miles"
+      add :selected_activity_type, :text, null: false, default: "Run"
+      add :selected_unit, :text, null: false, default: "miles"
     end
   end
 end

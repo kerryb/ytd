@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict iFl3zG0NEt0ffrMJTN7PcjqTLID78Iicw1cyDbkqe5VYoDAX7MF27u8Ds2946i8
+\restrict CYGqTwsxSAfjiQYowA0asYVC2zqECOVDX2O90Y2jWwCBZ2EhAex0zJIcVM27Yrk
 
 -- Dumped from database version 17.11 (Homebrew)
 -- Dumped by pg_dump version 17.11 (Homebrew)
@@ -77,8 +77,8 @@ CREATE TABLE public.users (
     inserted_at timestamp(0) without time zone NOT NULL,
     updated_at timestamp(0) without time zone NOT NULL,
     refresh_token text,
-    selected_activity_type text DEFAULT 'Run'::text,
-    selected_unit text DEFAULT 'miles'::text,
+    selected_activity_type text DEFAULT 'Run'::text NOT NULL,
+    selected_unit text DEFAULT 'miles'::text NOT NULL,
     name character varying(255)
 );
 
@@ -286,7 +286,7 @@ ALTER TABLE ONLY public.targets
 -- PostgreSQL database dump complete
 --
 
-\unrestrict iFl3zG0NEt0ffrMJTN7PcjqTLID78Iicw1cyDbkqe5VYoDAX7MF27u8Ds2946i8
+\unrestrict CYGqTwsxSAfjiQYowA0asYVC2zqECOVDX2O90Y2jWwCBZ2EhAex0zJIcVM27Yrk
 
 INSERT INTO public."schema_migrations" (version) VALUES (20180301120201);
 INSERT INTO public."schema_migrations" (version) VALUES (20191012151837);
