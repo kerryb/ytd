@@ -32,4 +32,4 @@ release-local:
 	mix release
 release:
 	rm -rf _build/prod/ytd*.tar.gz
-	MIX_ENV=production mix do compile + esbuild default --minify + assets.deploy + phx.digest + release
+	MIX_ENV=prod mix do compile + esbuild default --minify + assets.deploy + phx.digest + release
