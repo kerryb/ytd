@@ -84,7 +84,7 @@ defmodule YTD.Activities do
     {_, current_week} = Timex.iso_week(today)
 
     Enum.map(
-      current_week..1,
+      current_week..1//-1,
       &week_activities(&1, today.year, activities_by_week[{today.year, &1}])
     )
   end
