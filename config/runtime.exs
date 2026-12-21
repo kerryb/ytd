@@ -18,7 +18,7 @@ if config_env() == :prod do
       You can generate one by calling: mix phx.gen.secret
       """
 
-  host = System.get_env("PHX_HOST") || "ytd.kerryb.org"
+  host = System.get_env("YTD_HOSTNAME") || "ytd.kerryb.org"
   port = String.to_integer(System.get_env("YTD_PORT") || "4000")
 
   config :ytd, YTD.Repo,
