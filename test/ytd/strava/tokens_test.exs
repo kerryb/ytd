@@ -7,9 +7,7 @@ defmodule YTD.Strava.TokensTest do
     test "creates a struct from a Strava API client" do
       client = %{
         token: %{
-          access_token: "456",
-          refresh_token: "789",
-          other_params: %{"athlete" => %{"id" => "123"}}
+          access_token: JSON.encode!(%{access_token: "456", refresh_token: "789", athlete: %{id: "123"}})
         }
       }
 

@@ -17,10 +17,12 @@ defmodule YTD.Strava.Tokens do
   """
   @spec new(OAuth2.Client.t()) :: t()
   def new(client) do
+    access_token = JSON.decode!(client.token.access_token)
+
     %__MODULE__{
-      athlete_id: client.token.other_params["athlete"]["id"],
-      access_token: client.token.access_token,
-      refresh_token: client.token.refresh_token
+      athlete_id: access_token["athlete"]["id"],
+      access_token: access_token["access_token"],
+      refresh_token: access_token["refresh_token"]
     }
   end
 end
