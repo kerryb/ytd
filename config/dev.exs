@@ -10,13 +10,6 @@ config :phoenix, :plug_init_mode, :runtime
 # in production as building large stacktraces may be expensive.
 config :phoenix, :stacktrace_depth, 20
 
-config :phoenix_copy,
-  default: [
-    source: Path.expand("../assets/static/", __DIR__),
-    destination: Path.expand("../priv/static/", __DIR__),
-    debounce: 100
-  ]
-
 config :strava, redirect_uri: "http://localhost:4000"
 
 # Configure your database
@@ -38,7 +31,6 @@ config :ytd, YTDWeb.Endpoint,
   code_reloader: true,
   check_origin: false,
   watchers: [
-    asset_copy: {Phoenix.Copy, :watch, [:default]},
     esbuild: {Esbuild, :install_and_run, [:default, ~w(--sourcemap=inline --watch)]},
     tailwind: {Tailwind, :install_and_run, [:default, ~w(--watch)]}
   ],

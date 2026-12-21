@@ -59,7 +59,6 @@ defmodule YTD.MixProject do
       {:lazy_html, ">= 0.1.0", only: :test},
       {:oauth2, "~> 2.0", override: true},
       {:phoenix, "~> 1.7"},
-      {:phoenix_copy, "~> 0.1", only: :dev},
       {:phoenix_ecto, "~> 4.1"},
       {:phoenix_html, "~> 4.0"},
       {:phoenix_live_dashboard, "~> 0.5"},
