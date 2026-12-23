@@ -44,6 +44,7 @@
     <p class="text-5xl sm:text-7xl my-4">
       <a
         href="#"
+        title="Click to copy today/ytd figures"
         id="copy"
         onClick={"navigator.clipboard.writeText('#{@copy_text}'); return false;"}
       >
@@ -107,6 +108,7 @@
             <td class="font-bold">
               <a
                 href="#"
+                title="Click to copy week summary"
                 class="copy"
                 onClick={"navigator.clipboard.writeText('#{copy_week_text(week_group, @unit, @ytd)}'); return false;"}
               >
