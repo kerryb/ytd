@@ -180,9 +180,44 @@ defmodule YTDWeb.IndexLiveTest do
       stub(ActivitiesMock, :get_existing_activities, fn ^user -> activities end)
       {:ok, view, _html} = live(conn, "/")
       view |> element("#tabs a", "Activities") |> render_click()
-      view |> element("a", "3.1") |> render_click()
+      view |> element("a.details", "3.1") |> render_click()
       assert view |> element("p", "An example run") |> has_element?()
       assert view |> element("a[href='https://www.strava.com/activities/123']", "View on Strava") |> has_element?()
+    end
+
+    test "allows a summary of the week to be copied", %{conn: conn, user: user} do
+      activities = [
+        build(:activity,
+          type: "Run",
+          distance: 5_000.0,
+          start_date: Timex.shift(DateTime.utc_now(), days: -15)
+        ),
+        build(:activity,
+          type: "Run",
+          distance: 5_000.0,
+          start_date: DateTime.utc_now() |> Timex.beginning_of_week() |> Timex.shift(days: -6)
+        ),
+        build(:activity,
+          type: "Run",
+          distance: 10_000.0,
+          start_date: DateTime.utc_now() |> Timex.beginning_of_week() |> Timex.shift(days: -6)
+        ),
+        build(:activity,
+          type: "Ride",
+          distance: 50_000.0,
+          start_date: DateTime.utc_now() |> Timex.beginning_of_week() |> Timex.shift(days: -6)
+        ),
+        build(:activity,
+          type: "Run",
+          distance: 20_000.0,
+          start_date: DateTime.utc_now() |> Timex.beginning_of_week() |> Timex.shift(days: -5)
+        )
+      ]
+
+      stub(ActivitiesMock, :get_existing_activities, fn ^user -> activities end)
+      {:ok, view, _html} = live(conn, "/")
+      view |> element("#tabs a", "Activities") |> render_click()
+      assert view |> element("a.copy", "21.7") |> render() =~ "9.3+12.4=21.7/24.9"
     end
   end
 

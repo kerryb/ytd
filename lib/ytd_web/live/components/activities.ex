@@ -32,7 +32,7 @@ defmodule YTDWeb.Components.Activities do
     ~H"""
     <td class={"border-r dark:border-strava-orange #{if @selected, do: "bg-white dark:bg-strava-orange text-strava-orange dark:text-black"}"}>
       <a
-        class="link"
+        class="details link"
         href="#"
         phx-click="show-activities"
         phx-click-away="hide-activities"

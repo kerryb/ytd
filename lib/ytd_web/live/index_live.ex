@@ -248,6 +248,18 @@ defmodule YTDWeb.IndexLive do
     activities |> Enum.filter(&(&1.type == type)) |> activities_api().by_week_and_day()
   end
 
+  defp copy_week_text(activities_by_week, unit, ytd) do
+    distances =
+      activities_by_week.day_activities
+      |> Map.values()
+      |> Enum.filter(&Enum.any?/1)
+      |> Enum.map(fn ds -> Enum.sum_by(ds, & &1.distance) end)
+
+    distances_str = Enum.map_join(distances, "+", &(&1 |> Util.convert(from: "metres", to: unit) |> Float.round(1)))
+    week_total = distances |> Enum.sum() |> Util.convert(from: "metres", to: unit) |> Float.round(1)
+    "#{distances_str}=#{week_total}/#{ytd}"
+  end
+
   defp activities_api, do: Application.fetch_env!(:ytd, :activities_api)
   defp users_api, do: Application.fetch_env!(:ytd, :users_api)
 

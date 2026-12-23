@@ -105,7 +105,13 @@
               />
             <% end %>
             <td class="font-bold">
-              {week_group.total |> Util.convert(from: "metres", to: @unit) |> Float.round(1)}
+              <a
+                href="#"
+                class="copy"
+                onClick={"navigator.clipboard.writeText('#{copy_week_text(week_group, @unit, @ytd)}'); return false;"}
+              >
+                {week_group.total |> Util.convert(from: "metres", to: @unit) |> Float.round(1)}
+              </a>
             </td>
           </tr>
           <%= if @week_beginning == week_group.from do %>
