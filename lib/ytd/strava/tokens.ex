@@ -20,9 +20,9 @@ defmodule YTD.Strava.Tokens do
     access_token = JSON.decode!(client.token.access_token)
 
     %__MODULE__{
-      athlete_id: access_token["athlete"]["id"],
-      access_token: access_token["access_token"],
-      refresh_token: access_token["refresh_token"]
+      athlete_id: access_token |> Map.fetch!("athlete") |> Map.fetch!("id"),
+      access_token: Map.fetch!(access_token, "access_token"),
+      refresh_token: Map.fetch!(access_token, "refresh_token")
     }
   end
 end
