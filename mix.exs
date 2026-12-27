@@ -13,6 +13,7 @@ defmodule YTD.MixProject do
       dialyzer: dialyzer(),
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
+      hex: [cooldown: "3d"],
       listeners: [Phoenix.CodeReloader],
       releases: releases(),
       start_permanent: Mix.env() == :prod,
