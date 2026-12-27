@@ -71,7 +71,7 @@ defmodule YTD.Strava do
   defp client(user) do
     Client.new(user.access_token,
       refresh_token: user.refresh_token,
-      token_refreshed: &YTD.Users.Tokens.update_user_tokens(user, &1.token.access_token, &1.token.refresh_token)
+      token_refreshed: &YTD.Users.Tokens.update_user_tokens(user, &1)
     )
   end
 end

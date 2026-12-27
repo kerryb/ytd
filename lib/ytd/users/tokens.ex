@@ -13,13 +13,14 @@ defmodule YTD.Users.Tokens do
 
   @spec update_user_tokens(
           user :: User.t(),
-          access_token :: String.t(),
-          refresh_token :: String.t()
+          client :: OAuth2.Client.t()
         ) :: :ok
-  def update_user_tokens(user, access_token, refresh_token) do
+  def update_user_tokens(user, client) do
+    access_token = JSON.decode!(client.token.access_token)
+
     {:ok, _result} =
       user
-      |> UpdateTokens.call(access_token, refresh_token)
+      |> UpdateTokens.call(Map.fetch!(access_token, "access_token"), Map.fetch!(access_token, "refresh_token"))
       |> Repo.transaction()
 
     :ok
