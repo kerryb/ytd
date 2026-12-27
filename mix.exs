@@ -2,21 +2,22 @@ defmodule YTD.MixProject do
   use Mix.Project
 
   def project do
+    # styler:sort
     [
+      aliases: aliases(),
       app: :ytd,
-      version: version(),
+      boundary: boundary(),
+      cli: cli(),
+      compilers: [:boundary] ++ Mix.compilers(),
+      deps: deps(),
+      dialyzer: dialyzer(),
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
-      compilers: [:boundary] ++ Mix.compilers(),
-      start_permanent: Mix.env() == :prod,
-      aliases: aliases(),
-      deps: deps(),
-      test_coverage: [tool: ExCoveralls],
-      dialyzer: dialyzer(),
-      cli: cli(),
+      listeners: [Phoenix.CodeReloader],
       releases: releases(),
-      boundary: boundary(),
-      listeners: [Phoenix.CodeReloader]
+      start_permanent: Mix.env() == :prod,
+      test_coverage: [tool: ExCoveralls],
+      version: version()
     ]
   end
 
@@ -82,14 +83,15 @@ defmodule YTD.MixProject do
   #
   # See the documentation for `Mix` for more info on aliases.
   defp aliases do
+    # styler:sort
     [
-      setup: ["deps.get", "ecto.setup"],
-      "ecto.setup": ["ecto.create", "ecto.load", "run priv/repo/seeds.exs"],
-      "ecto.reset": ["ecto.drop", "ecto.setup"],
+      "assets.deploy": ["tailwind default --minify", "phx.digest"],
       "ecto.migrate": ["ecto.migrate", "ecto.dump"],
+      "ecto.reset": ["ecto.drop", "ecto.setup"],
       "ecto.rollback": ["ecto.rollback", "ecto.dump"],
-      test: ["ecto.reset", "test"],
-      "assets.deploy": ["tailwind default --minify", "phx.digest"]
+      "ecto.setup": ["ecto.create", "ecto.load", "run priv/repo/seeds.exs"],
+      setup: ["deps.get", "ecto.setup"],
+      test: ["ecto.reset", "test"]
     ]
   end
 
