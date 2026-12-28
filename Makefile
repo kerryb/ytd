@@ -1,6 +1,5 @@
-.PHONY: bumbailiff check-working-dir-clean check-version-up-to-date clean deploy dialyzer \
-	setup style test unit-test update-deps
-all: style compile dialyzer test docs bumbailiff
+.PHONY: bumbailiff checks clean credo deploy deps-audit dialyzer setup test unit-test update-deps
+all: compile checks test docs bumbailiff
 setup:
 	mix deps.get
 	mix ecto.setup
@@ -9,9 +8,13 @@ clean:
 	rm -rf priv/static/assets/*
 deep-clean:
 	rm -rf _build deps priv/static/assets
-style:
+checks: format credo deps-audit dialyzer
+format:
 	mix format --check-formatted
+credo:
 	mix credo
+deps-audit:
+	mix hex.audit
 bumbailiff:
 	./bumbailiff
 compile:
