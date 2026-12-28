@@ -68,6 +68,7 @@ defmodule YTD.MixProject do
       {:phoenix_live_view, "~> 1.0"},
       {:plug_cowboy, "~> 2.0"},
       {:postgrex, ">= 0.0.0"},
+      {:sobelow, "~> 0.13", only: [:dev, :test], runtime: false},
       {:strava, "~> 1.0"},
       {:styler, "~> 1.0", only: [:dev, :test], runtime: false},
       {:tailwind, "~> 0.1", runtime: Mix.env() == :dev},

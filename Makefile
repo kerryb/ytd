@@ -1,4 +1,4 @@
-.PHONY: bumbailiff checks clean credo deploy deps-audit dialyzer setup test unit-test update-deps
+.PHONY: bumbailiff checks clean credo deploy deps-audit dialyzer setup sobelow test unit-test update-deps
 all: compile checks test docs bumbailiff
 setup:
 	mix deps.get
@@ -8,11 +8,13 @@ clean:
 	rm -rf priv/static/assets/*
 deep-clean:
 	rm -rf _build deps priv/static/assets
-checks: format credo deps-audit dialyzer
+checks: format credo sobelow deps-audit dialyzer
 format:
 	mix format --check-formatted
 credo:
 	mix credo
+sobelow:
+	mix sobelow --config
 deps-audit:
 	mix hex.audit
 bumbailiff:

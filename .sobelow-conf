@@ -1,0 +1,1 @@
+[exit: :low, format: "txt", ignore: ["Config.CSWH", "Config.HTTPS"], only: [], ignore_files: [], include_mix_tasks: false, include_scripts: false, legacy_skips: false, out: nil, private: false, router: nil, skip: false, strict: false, summary: false, threshold: :low, verbose: false]

@@ -13,16 +13,14 @@ defmodule YTDWeb.Endpoint do
     store: :cookie,
     key: "_ytd_key",
     signing_salt: "kFsSXZ68",
+    same_site: "Strict",
     # basically forever
     max_age: 100 * 365 * 24 * 60 * 60
   ]
 
-  socket("/socket", YTDWeb.UserSocket,
-    websocket: true,
-    longpoll: false
-  )
-
-  socket("/live", Phoenix.LiveView.Socket, websocket: [connect_info: [session: @session_options]])
+  socket "/live", Phoenix.LiveView.Socket,
+    websocket: [connect_info: [session: @session_options]],
+    longpoll: [connect_info: [session: @session_options]]
 
   # Serve at "/" the static files from "priv/static" directory.
   #
